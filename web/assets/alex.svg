@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="510" viewBox="0 0 380 510" role="img" aria-label="Ilustración de alex">
+<defs>
+ <linearGradient id="coat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#368fce"/><stop offset="1" stop-color="#124c82"/></linearGradient>
+ <linearGradient id="face" x1=".2" y1="0" x2=".85" y2="1"><stop stop-color="#ffdcc0"/><stop offset=".55" stop-color="#eab28d"/><stop offset="1" stop-color="#a76a56"/></linearGradient>
+ <linearGradient id="hairShade"><stop stop-color="#2d2a3c"/><stop offset="1" stop-color="#171a27"/></linearGradient>
+ <linearGradient id="pants" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#34354c"/><stop offset="1" stop-color="#171a2b"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#56c5ff" stop-opacity=".25"/><stop offset="1" stop-color="#56c5ff" stop-opacity="0"/></radialGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<ellipse cx="190" cy="472" rx="121" ry="24" fill="#000000" opacity=".34" filter="url(#shadow)"/>
+<ellipse cx="190" cy="234" rx="165" ry="207" fill="url(#halo)"/>
+<!-- Legs and boots -->
+<path d="M131 370 127 460q18 18 45 3l17-86z" fill="url(#pants)" stroke="#121829" stroke-width="6"/>
+<path d="m195 378 17 85q25 16 46-1l-7-101z" fill="url(#pants)" stroke="#121829" stroke-width="6"/>
+<path d="M127 449q-22 16-31 26-8 20 13 20h69q10-14-6-39Z" fill="#181b2d" stroke="#666a80" stroke-width="3"/>
+<path d="m211 454 45-2q25 11 31 25 6 18-15 18h-67q-10-12 6-41Z" fill="#181b2d" stroke="#666a80" stroke-width="3"/>
+<!-- rear arms -->
+<path d="M131 296q-55 5-62 65l-13 44q-1 27 24 30l18-11 29-68" fill="url(#coat)" stroke="#124c82" stroke-width="6"/>
+<path d="M244 296q53 3 64 62l17 45q1 22-22 28l-19-13-37-66" fill="url(#coat)" stroke="#124c82" stroke-width="6"/>
+<path d="m56 402 29 12-5 25q-26 11-37-5-3-18 13-32Z" fill="url(#face)" stroke="#a76a56" stroke-width="4"/>
+<path d="m300 413 26-15q23 18 12 35-13 17-36 5Z" fill="url(#face)" stroke="#a76a56" stroke-width="4"/>
+<!-- neck and shirt -->
+<path d="M166 254h46v63l-22 29-24-29z" fill="url(#face)" stroke="#a76a56" stroke-width="4"/>
+<path d="M149 286q43 20 83 0l31 75-13 63-120 0-14-66Z" fill="#f2e9d9" stroke="#124c82" stroke-width="6"/>
+<!-- jacket -->
+<path d="M167 283q-27 8-48 17-19 14-10 74l9 55 61-1 12-80z" fill="url(#coat)" stroke="#124c82" stroke-width="5"/>
+<path d="M213 284q34 9 49 25 12 23 2 67l-8 54-62-1-3-81z" fill="url(#coat)" stroke="#124c82" stroke-width="5"/>
+<path d="m149 299 29 48-21 47m75-95-29 48 21 47" fill="none" stroke="#79d6ff" stroke-width="4" opacity=".85"/>
+<!-- face ears and hair -->
+<ellipse cx="125" cy="181" rx="17" ry="23" fill="url(#face)" stroke="#a76a56" stroke-width="3"/>
+<ellipse cx="256" cy="181" rx="17" ry="23" fill="url(#face)" stroke="#a76a56" stroke-width="3"/>
+<path d="M126 156q0-72 64-75 67 2 65 78l-5 50q-15 51-58 58-44-8-61-56Z" fill="url(#face)" stroke="#a76a56" stroke-width="4"/>
+<path d="M119 181q-8-74 37-98 45-29 90 7 35 31 20 90l-12-30-8-21-37-6-32 20-38-3-7 33z" fill="url(#hairShade)" stroke="#1b1826" stroke-width="5"/><path d="M126 127q17-50 62-48-9 24-2 34 9-39 48-26-12 24 0 35-36-9-57 8-24-13-51-3" fill="url(#hairShade)"/><path d="M126 130q34-43 67-29" fill="none" stroke="#686071" stroke-width="7" stroke-linecap="round" opacity=".35"/>
+<!-- eyebrows, eyes -->
+<path d="M149 168q13-6 24 0M208 167q13-6 23 2" fill="none" stroke="#171a27" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="161" cy="183" rx="5" ry="7" fill="#1a2a48"/>
+<ellipse cx="220" cy="183" rx="5" ry="7" fill="#1a2a48"/>
+<circle cx="162" cy="181" r="1.5" fill="#fff"/><circle cx="221" cy="181" r="1.5" fill="#fff"/>
+<path d="m190 183-5 22q4 6 12 2" fill="none" stroke="#a76a56" stroke-width="3" stroke-linecap="round"/>
+<path d="M174 226q16 12 33 0" fill="none" stroke="#a76a56" stroke-width="4" stroke-linecap="round"/>
+<path d="M149 212q-8 8-3 16M235 210q7 8 3 14" fill="none" stroke="#a76a56" stroke-width="2" opacity=".33"/>
+<path d="M133 171q20-10 44 0M205 171q22-10 42 0" fill="none" stroke="#c3edf9" stroke-width="4"/><rect x="128" y="159" width="49" height="36" rx="13" fill="#143c56" fill-opacity=".25" stroke="#7deaff" stroke-width="5"/><rect x="201" y="159" width="49" height="36" rx="13" fill="#143c56" fill-opacity=".25" stroke="#7deaff" stroke-width="5"/><path d="M177 171h24" stroke="#7deaff" stroke-width="4"/>
+
+</svg>

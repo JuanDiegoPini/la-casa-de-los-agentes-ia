@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b16">
+  <meta name="description" content="La Casa de los Agentes: reality cinematográfico multiagente con IA, RAG y MCP.">
+  <title>La Casa de los Agentes · Cinematic Edition</title>
+  <link rel="icon" href="/assets/house-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<div class="app-shell" id="appShell" data-phase="idle">
+  <header class="masthead">
+    <div class="brand"><span class="brand-emblem"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M5 20 20 7l15 13M10 18v15h20V18M16 33V23h8v10" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="15" r="2" fill="currentColor"/></svg></span><div class="brand-type"><strong>LA CASA</strong><small>DE LOS AGENTES <i>·</i> CINEMATIC</small></div></div>
+    <div class="masthead-center"><span class="top-label">UN EXPERIMENTO MULTIAGENTE</span><span class="masthead-dash"></span><span class="chapter-number" id="episodeLabel">EPISODIO 01</span></div>
+    <div class="top-status"><span id="connectionDot" class="signal-dot"></span><span id="connectionText">Conectando con producción</span><button id="soundBtn" class="icon-btn" title="Activar o desactivar narración de voz del navegador" aria-label="Activar narración" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6m0-6-5 6"/></svg></button></div>
+  </header>
+
+  <main class="cinema-layout">
+    <section class="theater-column" aria-label="Escenario del reality">
+      <div class="theater" id="theater">
+        <div class="scene-backdrop" aria-hidden="true">
+          <div class="back-wall"></div><div class="wall-arch arch-one"></div><div class="wall-arch arch-two"></div><div class="wall-arch arch-three"></div>
+          <div class="arch-glow arch-light-one"></div><div class="arch-glow arch-light-two"></div>
+          <div class="house-sign"><span>LA</span><strong>CASA</strong><small>AGENT HOUSE</small></div>
+          <div class="window-panel window-left"></div><div class="window-panel window-right"></div>
+          <div class="wall-light wall-light-left"></div><div class="wall-light wall-light-right"></div>
+          <div class="sofa"><div class="sofa-back"></div><div class="sofa-seat"></div><div class="sofa-base"></div></div>
+          <div class="floor-area"></div><div class="floor-lines"></div><div class="floor-halo"></div>
+          <div class="lamp lamp-left"></div><div class="lamp lamp-right"></div>
+          <div class="stage-haze"></div>
+        </div>
+
+        <div class="cinema-top"><span class="on-air"><span class="on-air-dot"></span><span id="liveMarker">EN ESPERA</span></span><div class="camera-marker"><span id="cameraLabel">CÁMARA 01 · SALA PRINCIPAL</span><span class="viewfinder-icon">⊹</span></div><span class="episode-clock" id="sceneClock">02:00</span></div>
+        <div class="letterbox letterbox-top" aria-hidden="true"></div>
+
+        <div class="cast-on-stage" id="castOnStage" aria-label="Personajes de la casa">
+          <div class="stage-character" id="stage-alex" data-id="alex"><div class="character-light"></div><img src="/assets/alex.svg" alt="Alex, el observador" draggable="false"><div class="stage-name"><strong>Alex</strong><small>EL OBSERVADOR</small></div><div class="talking-pip" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+          <div class="stage-character" id="stage-valeria" data-id="valeria"><div class="character-light"></div><img src="/assets/valeria.svg" alt="Valeria, la líder" draggable="false"><div class="stage-name"><strong>Valeria</strong><small>LA LÍDER</small></div><div class="talking-pip" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+          <div class="stage-character" id="stage-dante" data-id="dante"><div class="character-light"></div><img src="/assets/dante.svg" alt="Dante, el provocador" draggable="false"><div class="stage-name"><strong>Dante</strong><small>EL PROVOCADOR</small></div><div class="talking-pip" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+          <div class="stage-character" id="stage-luna" data-id="luna"><div class="character-light"></div><img src="/assets/luna.svg" alt="Luna, la estratega" draggable="false"><div class="stage-name"><strong>Luna</strong><small>LA ESTRATEGA</small></div><div class="talking-pip" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+        </div>
+
+        <div id="hostCameo" class="host-cameo" aria-hidden="true"><img src="/assets/presentador.svg" alt=""><div class="host-stamp">PRODUCCIÓN</div></div>
+        <div class="subtitle" id="subtitle" role="status" aria-live="polite" aria-atomic="true"><div class="subtitle-meta"><span id="subtitleKind" class="subtitle-kind">LA CASA PRESENTA</span><span id="subtitleTime" class="subtitle-timestamp">EN DIRECTO</span></div><div id="subtitleText" class="subtitle-text">Cuatro inteligencias. Una casa. Una decisión.</div><div id="subtitleTarget" class="subtitle-target">Una historia escrita en tiempo real</div></div>
+        <div class="letterbox letterbox-bottom" aria-hidden="true"></div>
+        <div class="stage-bottom-left" id="stagePhase">PRÓXIMAMENTE · TEMPORADA 01</div>
+
+        <div class="intro-overlay" id="introOverlay" aria-label="Presentación cinematográfica">
+          <div class="intro-stars" aria-hidden="true"></div>
+          <div class="intro-beam" aria-hidden="true"></div>
+          <div class="intro-art-frame"><img id="introPortrait" class="intro-portrait" src="/assets/presentador.svg" alt="El presentador de La Casa de los Agentes"></div>
+          <div class="intro-content"><div id="introEyebrow" class="intro-eyebrow">LA PRODUCCIÓN PRESENTA <span>·</span> EPISODIO 01</div><h1 id="introTitle">LA CASA <em>DE LOS AGENTES</em></h1><p id="introText">Una casa. Cuatro inteligencias artificiales. Amistades que se ponen a prueba. Y una votación que lo cambia todo.</p><div id="introExtra" class="intro-extra">TU NUEVO REALITY MULTIAGENTE</div><button id="introPrimary" class="btn btn-gold btn-large"><span id="introPrimaryLabel">ENTRAR A LA CASA</span><span aria-hidden="true">→</span></button><button id="introSkip" class="btn-text is-hidden">SALTAR PRESENTACIONES</button></div>
+          <div class="intro-progress" id="introProgress" aria-label="Progreso de introducción"><b></b><b></b><b></b><b></b><b></b></div>
+        </div>
+
+        <div class="gala-overlay is-hidden" id="galaOverlay" aria-live="polite"><div class="gala-stars" aria-hidden="true"></div><div class="gala-left"><div class="gala-tag">LA GALA FINAL <span>·</span> RESULTADO OFICIAL</div><h2>LA CASA <em>HA DECIDIDO.</em></h2><p id="galaSubhead">Después de la convivencia, llega el momento de revelar la decisión.</p><div class="elimination-label">PARTICIPANTE ELIMINADO</div><div class="eliminated-name" id="eliminatedName">—</div><div id="galaTally" class="gala-tally"></div><div class="gala-actions"><button id="galaConfessionBtn" class="btn btn-gold">VER CONFESIONARIOS <span>→</span></button><button id="galaReplayBtn" class="btn btn-outline">REPETIR EPISODIO</button><button id="galaCloseBtn" class="btn-text">VOLVER AL ESCENARIO</button></div></div><img id="eliminatedPortrait" src="/assets/alex.svg" alt="Personaje eliminado" class="eliminated-art"></div>
+      </div>
+      <div class="theater-controls"><div class="film-info"><span class="film-reel">✳</span><span id="directorLine">El presentador te está esperando. Prepara la temporada y entra a la casa.</span></div><div class="film-actions"><button class="btn-small" id="replayBtn" disabled title="Repetir la temporada terminada, sin consumir tokens">↺ VER REPETICIÓN</button><button class="btn-small" id="techBtn" title="Ver RAG, MCP y pruebas técnicas">⌘ TRAS CÁMARAS</button></div></div>
+    </section>
+
+    <aside class="control-panel" aria-label="Control de producción">
+      <div class="panel-eyebrow"><span class="panel-line"></span> CONTROL DE PRODUCCIÓN</div>
+      <div class="episode-heading"><div><h2>El episodio</h2><p id="statusLine">Todavía no comienza</p></div><div id="episodeState" class="status-badge">PREPRODUCCIÓN</div></div>
+      <div class="episode-meta"><div class="metric"><span>RELOJ</span><strong id="timer">02:00</strong></div><div class="metric"><span>INTERVENCIONES</span><strong id="turnCount">00 / 08</strong></div><div class="metric"><span>VOTOS</span><strong id="voteCount">00 / 04</strong></div></div>
+      <div class="progress-track"><div id="progressBar"></div></div>
+      <div class="mode-heading">FORMATO DE TEMPORADA</div>
+      <div class="mode-options" role="radiogroup" aria-label="Duración de la convivencia"><label class="mode-option"><input type="radio" name="duration" value="120" checked><span class="mode-inner"><b>02:00</b><small>EDICIÓN EXPRESS</small></span></label><label class="mode-option"><input type="radio" name="duration" value="360"><span class="mode-inner"><b>06:00</b><small>EDICIÓN EXTENDIDA</small></span></label></div>
+      <button id="startBtn" class="btn btn-gold btn-start"><span>▶</span> COMENZAR EPISODIO</button><button id="stopBtn" class="btn-stop" disabled>■ Detener temporada</button>
+      <div class="panel-divider"></div>
+      <div class="cast-heading"><div><h3>EN LA CASA</h3><span>REPARTO PRINCIPAL</span></div><span class="cast-count">04</span></div>
+      <div class="small-cast" id="smallCast">
+        <div class="mini-cast" data-id="alex"><img src="/assets/alex.svg" alt=""><div><b>Alex</b><small>GEMINI · OBSERVADOR</small></div><i></i></div>
+        <div class="mini-cast" data-id="valeria"><img src="/assets/valeria.svg" alt=""><div><b>Valeria</b><small>GEMINI · LÍDER</small></div><i></i></div>
+        <div class="mini-cast" data-id="dante"><img src="/assets/dante.svg" alt=""><div><b>Dante</b><small>DEEPSEEK · PROVOCADOR</small></div><i></i></div>
+        <div class="mini-cast" data-id="luna"><img src="/assets/luna.svg" alt=""><div><b>Luna</b><small>DEEPSEEK · ESTRATEGA</small></div><i></i></div>
+      </div>
+      <div class="panel-divider"></div>
+      <div class="highlights-heading"><div><h3>MOMENTOS DEL EPISODIO</h3><small id="eventCounter">0 eventos</small></div><span class="moments-live">● EN DIRECTO</span></div>
+      <div id="moments" class="moments-list"><div class="moments-empty">Los diálogos aparecerán aquí cuando empiece la convivencia.</div></div>
+      <div class="director-event"><label for="eventInput">MENSAJE DE PRODUCCIÓN <span>·</span> OPCIONAL</label><div class="director-input"><input id="eventInput" maxlength="250" placeholder="Ej.: ¡Desapareció el control remoto!" disabled><button id="eventBtn" aria-label="Enviar evento al presentador" disabled>↗</button></div><small>No añade llamadas directas a la IA.</small></div>
+    </aside>
+  </main>
+
+  <section class="below-cinema" id="belowCinema"><div class="undercover-title"><span class="eyebrow">TRAS LA PANTALLA</span><h2>Lo que no ve la cámara<span>.</span></h2><p>El comportamiento de los agentes ocurre en tiempo real. Aquí puedes consultar evidencias sin interferir con el episodio.</p></div><div class="below-grid"><section class="under-panel"><div class="under-panel-head"><span>01 / CONEXIONES</span><h3>Radar social</h3></div><p class="micro-explain">Indicador orientativo basado en mensajes públicos; no muestra pensamientos ni votos privados.</p><div id="socialRadar" class="social-radar"><div class="mini-empty">El radar se activará cuando haya interacción.</div></div></section><section class="under-panel"><div class="under-panel-head"><span>02 / MODELOS</span><h3>Detrás de la IA</h3></div><div class="tech-data"><div><span>PROVEEDORES</span><strong id="modelLabel">Gemini + DeepSeek</strong></div><div><span>LLAMADAS LÓGICAS</span><strong id="logicalCalls">0</strong></div><div><span>SOLICITUDES HTTP</span><strong id="physicalRequests">0</strong></div><div><span>CONMUTACIONES DE MODELO</span><strong id="fallbackCount">0</strong></div></div></section><section class="under-panel reveal-panel"><div class="under-panel-head"><span>03 / CONFESIONARIO</span><h3>Detrás de cada voto</h3></div><div id="confessionPreview" class="locked-preview"><div class="lock-icon">◇</div><strong>LA URNA ESTÁ SELLADA</strong><span>Las papeletas y las entrevistas se revelan únicamente al terminar.</span></div></section></div>
+  <details id="technicalDetails" class="technical-details"><summary><span class="summary-icon">⌘</span><span><b>LABORATORIO Y TRAZABILIDAD</b><small>Herramientas MCP · recuerdos RAG · evidencia técnica</small></span><i>+</i></summary><div class="technical-grid"><div class="tech-log-box"><div class="tech-log-head"><span>PROTOCOLO MCP</span><small>stdio / JSON-RPC</small></div><div id="mcpLogs" class="tech-log-list"></div></div><div class="tech-log-box"><div class="tech-log-head"><span>RECUPERACIÓN RAG</span><small>BM25 + SQLite</small></div><div id="ragLogs" class="tech-log-list"></div></div></div><section class="rl-laboratory" aria-label="Aprendizaje por refuerzo Q-Learning">
+    <div class="rl-head"><div><span class="rl-kicker">04 / APRENDIZAJE POR REFUERZO</span><h3>El cerebro estratégico</h3><p>Q-Learning tabular · entrenamiento en simulador local · <b>0 llamadas a Gemini/DeepSeek</b></p></div><span class="rl-status" id="rlStatus">Cargando…</span></div>
+    <div class="rl-body">
+      <div class="rl-parameters">
+        <div class="rl-toggle"><label for="rlEnabled">Aplicar estrategias aprendidas en el reality</label><input type="checkbox" id="rlEnabled" checked></div>
+        <label class="rl-range" for="rlAlpha"><span>α · Tasa de aprendizaje <output id="rlAlphaValue">0.30</output></span><input type="range" id="rlAlpha" min="0.05" max="1" step="0.05" value="0.30"><small>Qué tan rápido se actualiza la tabla Q</small></label>
+        <label class="rl-range" for="rlGamma"><span>γ · Descuento futuro <output id="rlGammaValue">0.90</output></span><input type="range" id="rlGamma" min="0" max="1" step="0.05" value="0.90"><small>Importancia de las recompensas futuras</small></label>
+        <label class="rl-range" for="rlEpsilon"><span>ε · Exploración <output id="rlEpsilonValue">0.20</output></span><input type="range" id="rlEpsilon" min="0" max="0.95" step="0.05" value="0.20"><small>Probabilidad de probar una estrategia distinta</small></label>
+        <label class="rl-range" for="rlEpisodes"><span>Episodios simulados por agente</span><select id="rlEpisodes"><option value="200">200</option><option value="500" selected>500</option><option value="1000">1000</option><option value="2000">2000</option></select><small>Partidas simuladas locales, sin costo de tokens</small></label>
+        <button id="rlTrainBtn" type="button" class="btn btn-gold rl-train-btn">↻ ENTRENAR Y EVALUAR</button>
+        <p class="rl-warning">Los valores se aplican al entrenar. No cambiaremos políticas durante una transmisión.</p>
+      </div>
+      <div class="rl-results">
+        <div class="rl-score"><div><span>POLÍTICA ENTRENADA</span><strong id="rlLearned">—</strong></div><div><span>POLÍTICA ALEATORIA</span><strong id="rlRandom">—</strong></div></div>
+        <div class="rl-comparison" aria-label="Comparación de recompensas"><div class="rl-bar-row"><span>Aprendida</span><div class="rl-bar-track"><div id="rlLearnedBar" class="rl-bar rl-bar-learned"></div></div></div><div class="rl-bar-row"><span>Aleatoria</span><div class="rl-bar-track"><div id="rlRandomBar" class="rl-bar rl-bar-random"></div></div></div></div>
+        <p id="rlDetails" class="rl-explanation">La comparación aparecerá cuando cargue la política.</p>
+        <h4>Últimas decisiones de los agentes</h4><div id="rlDecisions" class="rl-decisions"><div class="mini-empty">Todavía no hay decisiones de esta temporada.</div></div>
+      </div>
+    </div>
+    <p class="rl-disclaimer">Las recompensas son reglas de un entorno de entrenamiento simulado, no resultados de votaciones reales. El LLM continúa decidiendo el texto y el voto; Q-Learning orienta la estrategia de conversación.</p>
+  </section>
+  <button id="exportBtn" class="btn btn-outline" disabled>↓ EXPORTAR EVIDENCIA JSON</button></details>
+  <footer class="footer"><span>LA CASA DE LOS AGENTES <em>·</em> CINEMATIC EDITION</span><small>Experimento académico · Personajes ficticios · Las solicitudes reales a la IA pueden generar costos.</small></footer></section>
+</div>
+<div id="toast" class="toast is-hidden" role="alert"></div>
+</body>
+</html>

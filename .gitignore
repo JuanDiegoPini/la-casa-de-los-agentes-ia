@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+data/*.sqlite3*
+.pytest_cache/
+# Política regenerable (el ZIP de entrega sí la incluye como ejemplo)
+data/ql_policy.json
+data/*.tmp
